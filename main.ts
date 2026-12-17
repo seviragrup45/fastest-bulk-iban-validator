@@ -6,8 +6,10 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 // 4 chars, which always expand to exactly 6 digits (letter=2, letter=2,
 // digit=1, digit=1), so validity is ((suffixMod * 27) + prefix) % 97 === 1
 // because 10^6 mod 97 = 27. No strings, no BigInt, no regex per line.
-const name = readdirSync('/input')[0];
-const buf = readFileSync('/input/' + name);
+const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = readdirSync(inDir)[0];
+const buf = readFileSync(inDir + '/' + name);
 const len = buf.length;
 
 // Output is at most 11 bytes per line and lines average far longer, so
@@ -85,4 +87,4 @@ for (let i = 0; i < len; i++) {
 if (len > 0 && buf[len - 1] !== 10) flush();
 
 const id = name.endsWith('.in') ? name.slice(0, -3) : name;
-writeFileSync('/output/' + id + '.out', out.subarray(0, o));
+writeFileSync(outDir + '/' + id + '.out', out.subarray(0, o));
